@@ -366,6 +366,83 @@ html.js .reveal.in { opacity:1; transform:none; }
 .profile-top .acts { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
 @media (max-width:1000px) { .rd-grid { grid-template-columns:1fr; } .chat-wrap { grid-template-columns:1fr; height:auto; min-height:0; } .chat-wrap .chat { display:none; height:70vh; } .chat-wrap.open .conv-list { display:none; } .chat-wrap.open .chat { display:flex; } .chat-back { display:inline-flex; } .conv-list { max-height:none; } }
 @media (max-width:560px) { .cal .day { min-height:52px; padding:4px; font-size:11px; } .cal .day em { display:none; } .bub { max-width:90%; } }
+
+/* ===== Ajustes para celular (somente responsivo) ===== */
+@media (max-width:700px) {
+  body { min-height:100vh; min-height:100dvh; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]), select, select.sel, select.cp-sel, textarea { font-size:16px; }
+  .site-header, .header-actions { gap:10px; }
+  .page-hero { padding:0 16px; }
+  .page-hero-in { padding:28px 22px; border-radius:20px; }
+  .page-hero h1 { font-size:26px; }
+  .page-hero p { font-size:14.5px; }
+  .hero-actions .btn { flex:1 1 auto; }
+  .section { margin:34px auto; padding:0 16px; }
+  .section-head h2 { font-size:26px; }
+  .admin-wrap, .cp-wrap, .settings-container, .checkout, .success-wrap, .menu-grid { padding-left:16px; padding-right:16px; }
+  .site-main > .locked, .site-main > .empty-card { width:calc(100% - 32px); padding:34px 22px; }
+  .site-footer { padding:36px 20px 0; margin-top:40px; }
+  .form-grid { grid-template-columns:1fr; }
+  .split > *, .rd-grid > *, .conc-grid > *, .checkout > *, .rep-grid > *, .cp-grid2 > * { min-width:0; }
+
+  .kpis, .cp-kpis { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px; }
+  .kpis > :last-child:nth-child(odd), .cp-kpis > :last-child:nth-child(odd) { grid-column:1 / -1; }
+  .kpi, .cp-kpi { flex-direction:column; align-items:flex-start; gap:10px; padding:14px; }
+  .kpi .icon-tile, .cp-kpi .icon-tile { width:40px; height:40px; border-radius:13px; }
+  .kpi .icon-tile svg, .cp-kpi .icon-tile svg { width:20px; height:20px; }
+  .kpi small, .cp-kpi small { font-size:10.5px; letter-spacing:1px; }
+  .kpi strong { font-size:22px; }
+  .cp-kpi strong { font-size:21px; }
+
+  .toolbar, .cp-tools { gap:10px; }
+  .toolbar .search, .cp-search { flex:1 1 100%; min-width:0; }
+  .cp-tools .btn { flex:1 1 auto; }
+  .tab { padding:10px 16px; }
+  .btn-sm { min-height:40px; }
+
+  .cp-item, .history-card, .my-res { padding:18px 16px; }
+  .cp-item .actions .btn, .my-res .actions .btn { flex:1 1 auto; }
+  .profile-card, .profile-top { padding:20px 18px; gap:14px; }
+  .profile-card .btn, .profile-top .acts, .seller .btn, .cp-banner .btn { margin-left:0; width:100%; }
+  .settings-row { padding:16px; gap:12px; }
+  .detail { min-height:0; }
+  .detail-empty { padding:36px 16px; }
+  .detail, .rd-card, .cp-card, .rep-card, .conc-side, .plan-edit { padding:20px 18px; }
+  .panel { padding:24px 18px; border-radius:22px; }
+  .panel-title { font-size:24px; }
+  .stage { min-height:300px; border-radius:22px; }
+  .stage-label { left:18px; right:18px; bottom:18px; }
+  .stage-label strong { font-size:21px; }
+  .success-box { padding:34px 20px 26px; }
+  .success-box h1 { font-size:24px; }
+  .success-box .actions .btn { width:100%; }
+
+  .dlg-backdrop { padding:12px; }
+  .dlg { max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); padding:26px 18px 20px; border-radius:22px; }
+  .dlg-actions .btn { flex:1 1 auto; }
+  .dlg-x { width:40px; height:40px; }
+  .toast { left:16px; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateY(30px); justify-content:center; }
+  .toast.show { transform:none; }
+
+  /* tabelas viram cartões */
+  .tbl-wrap { overflow-x:visible; }
+  .tbl { min-width:0 !important; width:100%; }
+  .tbl, .tbl tbody, .tbl tr { display:block; }
+  .tbl thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .tbl tbody tr { padding:14px 16px; border-bottom:1px solid #f0ead9; }
+  .tbl tbody tr:last-child { border-bottom:none; }
+  .tbl td { display:block; position:relative; min-height:30px; padding:6px 0 6px 42%; border-bottom:none !important; text-align:right !important; }
+  .tbl td::before { content:none; position:absolute; left:0; top:6px; bottom:6px; width:38%; display:flex; align-items:center; text-align:left; font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#8a8575; line-height:1.3; }
+  .tbl td[colspan] { padding:30px 0; min-height:0; text-align:center !important; }
+  .tbl td[colspan]::before { content:none !important; }
+  .tbl td:has(> .row-actions:empty) { display:none; }
+  .tbl .row-actions { justify-content:flex-start; }
+  .tbl .row-actions .btn { flex:1 1 auto; }
+  .tbl tbody td:nth-child(2)::before { content:"Perfil"; }
+  .tbl tbody td:nth-child(3)::before { content:"Status"; }
+  .tbl tbody td:nth-child(1):not([colspan]) { padding-left:0; text-align:left !important; }
+  .tbl tbody td:nth-child(4) { padding:12px 0 2px; margin-top:6px; border-top:1px dashed #ece4cd; text-align:left !important; }
+}
 </style>
 </head>
 <body data-role-theme>
