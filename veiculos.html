@@ -524,6 +524,38 @@ html { scroll-behavior: smooth; }
   .ft-close { width:44px; height:44px; }
 }
 @media (max-width:360px) { .ft-stat strong { font-size:14.5px; } .ft-stat span { font-size:10px; letter-spacing:.5px; } .ft-btn { flex-basis:100%; } }
+
+/* ---- reserva em 3 etapas (pop-up) ---- */
+.rv-steps { list-style:none; display:flex; align-items:flex-start; margin:0 0 20px; padding:0; }
+.rv-step { position:relative; flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#8a8575; text-align:center; }
+.rv-step + .rv-step::before { content:''; position:absolute; top:13px; right:50%; width:100%; height:2px; background:#ddd5bf; z-index:0; }
+.rv-step.done + .rv-step::before, .rv-step.active::before { background:var(--gold,#b69f54); }
+.rv-step .d { position:relative; z-index:1; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; background:#fff; border:2px solid #ddd5bf; color:#8a8575; transition:all .3s; }
+.rv-step.active { color:var(--teal-dark,#062e38); }
+.rv-step.active .d { background:var(--gold,#b69f54); border-color:var(--gold,#b69f54); color:#062e38; box-shadow:0 0 0 5px rgba(182,159,84,.22); }
+.rv-step.done { color:var(--teal-dark,#062e38); }
+.rv-step.done .d { background:var(--teal-dark,#062e38); border-color:var(--teal-dark,#062e38); color:#fff; font-size:0; }
+.rv-step.done .d::after { content:'\2713'; font-size:13px; }
+.modal-form[data-step="3"] #modalTitle { display:none; }
+.rv-lead { font-size:14px; color:#555; margin:-10px 0 16px; }
+.rv-sum { background:#fff; border:1px solid #e9e3d2; border-radius:16px; padding:4px 16px; margin:0 0 18px; }
+.rv-sum div { display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px dashed #ddd5bf; font-size:14px; }
+.rv-sum div:last-child { border-bottom:none; }
+.rv-sum .k { color:#6a6759; font-weight:600; } .rv-sum b { color:var(--teal-dark,#062e38); text-align:right; }
+.rv-sum .total b { font-size:17px; color:var(--gold,#b69f54); }
+.rv-row2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 12px; }
+.rv-err { min-height:16px; margin:-10px 0 8px 6px; font-size:12.5px; font-weight:600; color:#b3261e; }
+.modal-form select.input-rounded { appearance:none; -webkit-appearance:none; cursor:pointer; background-image:linear-gradient(45deg,transparent 50%,#062e38 50%),linear-gradient(135deg,#062e38 50%,transparent 50%); background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%; background-size:6px 6px,6px 6px; background-repeat:no-repeat; padding-right:40px; }
+#rvPayGrid { display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 0; }
+#rvPayGrid .payment-card { flex:1 1 84px; padding:12px 8px; font-size:14px; font-weight:700; }
+.rv-locked { text-align:center; padding:10px 4px; } .rv-locked b { display:block; font-size:19px; color:var(--teal-dark,#062e38); margin-bottom:6px; } .rv-locked span { font-size:14px; color:#555; }
+.rv-done { text-align:center; }
+.rv-check { width:76px; height:76px; margin:4px auto 14px; border-radius:50%; background:#22c55e; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 10px rgba(34,197,94,.16); }
+.rv-check svg { width:40px; height:40px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.rv-done-title { font-size:28px; font-weight:800; color:var(--teal-dark,#062e38); margin:0 0 14px; }
+.rv-done .rv-sum { text-align:left; }
+.rv-done .btn-seller { margin-top:10px; }
+@media (max-width:560px) { .rv-row2 { grid-template-columns:minmax(0,1fr); } .rv-done-title { font-size:24px; } .rv-step { font-size:11px; } }
 /* ===== Responsivo: celular, tablet, notebook e telas grandes ===== */
 html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 img, video, canvas { max-width:100%; }
@@ -885,9 +917,10 @@ a { text-underline-offset:3px; }
       <div class="modal-car" id="modalCar">
         <div class="modal-car-label"><strong id="modalCarName"></strong><span id="modalCarPrice"></span></div>
       </div>
-      <div class="modal-form">
+      <div class="modal-form" id="rvForm" data-step="1">
+        <ol class="rv-steps" id="rvSteps" aria-label="Etapas da reserva"><li class="rv-step active" aria-current="step"><span class="d">1</span><span>Datas</span></li><li class="rv-step"><span class="d">2</span><span>Pagamento</span></li><li class="rv-step"><span class="d">3</span><span>Confirmação</span></li></ol>
         <h2 class="checkout-title" id="modalTitle">Reservar Veículo</h2>
-        <form action="reserva-aprovada.html" id="reservaForm" novalidate>
+        <form id="reservaForm" novalidate>
           <input type="hidden" name="veiculo" id="fVeiculo">
           <label class="field-label" for="fRetirada">Data de Retirada</label>
           <input type="text" id="fRetirada" name="retirada" class="input-rounded" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off" required>
@@ -895,23 +928,51 @@ a { text-underline-offset:3px; }
           <label class="field-label" for="fDevolucao">Data de Devolução</label>
           <input type="text" id="fDevolucao" name="devolucao" class="input-rounded" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off" required>
 
-          <label class="field-label">Forma de Pagamento</label>
-          <div class="payment-methods-grid">
-            <label class="payment-card selected">
-              <input type="radio" name="pagamento" value="cartao" checked>
-              <svg viewBox="0 0 24 24" fill="#062e38"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><br>Cartão
-            </label>
-            <label class="payment-card">
-              <input type="radio" name="pagamento" value="pix">
-              <svg viewBox="0 0 24 24" fill="#4196a4"><path d="M12 2l4 4-4 4-4-4zm0 8l4 4-4 4-4-4z"/></svg><br>Pix
-            </label>
-          </div>
-
           <div class="modal-estimate idle" id="modalEstimate" aria-live="polite">Informe as datas para ver o valor estimado.</div>
 
-          <button type="submit" class="btn-login-submit" style="margin-top:20px;">Confirmar Reserva</button>
+          <button type="submit" class="btn-login-submit" style="margin-top:20px;">Continuar &rarr;</button>
           <button type="button" class="btn-seller" id="sellerOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg> Enviar mensagem ao vendedor</button>
         </form>
+        <div id="rvPay" hidden>
+          <p class="rv-lead">Confira os dados e informe como deseja pagar.</p>
+          <div class="rv-sum" id="rvSum"></div>
+          <div id="rvLocked" hidden>
+            <div class="rv-locked"><b>Entre para continuar</b><span>Faça login para confirmar a sua reserva e escolher a forma de pagamento.</span>
+              <a href="login.html?next=veiculos.html" class="btn-login-submit" style="display:block;text-align:center;text-decoration:none;margin:14px 0 10px">Entrar</a>
+              <a href="cadastro.html" class="btn-seller" style="text-decoration:none">Criar conta</a></div>
+          </div>
+          <form id="rvPayForm" novalidate>
+            <label class="field-label" for="rvCpf">CPF</label>
+            <input type="text" id="rvCpf" class="input-rounded" placeholder="Apenas números" inputmode="numeric" maxlength="11" autocomplete="off">
+            <p class="rv-err" data-for="rvCpf" role="alert"></p>
+            <div class="rv-row2">
+              <div><label class="field-label" for="rvUf">Estado</label>
+                <select id="rvUf" class="input-rounded"><option value="">Selecione</option><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option></select>
+                <p class="rv-err" data-for="rvUf" role="alert"></p></div>
+              <div><label class="field-label" for="rvCity">Cidade</label>
+                <input type="text" id="rvCity" class="input-rounded" placeholder="Sua cidade" autocomplete="address-level2">
+                <p class="rv-err" data-for="rvCity" role="alert"></p></div>
+            </div>
+            <label class="field-label">Forma de pagamento</label>
+            <div class="payment-methods-grid" id="rvPayGrid">
+              <label class="payment-card"><input type="radio" name="rvpay" value="cartao"><svg viewBox="0 0 24 24" fill="#062e38"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><br>Cartão</label>
+              <label class="payment-card"><input type="radio" name="rvpay" value="pix"><svg viewBox="0 0 24 24" fill="#4196a4"><path d="M12 2l4 4-4 4-4-4zm0 8l4 4-4 4-4-4z"/></svg><br>Pix</label>
+              <label class="payment-card"><input type="radio" name="rvpay" value="boleto"><svg viewBox="0 0 24 24" fill="#8a7430"><path d="M4 6h2v12H4zm3 0h1v12H7zm3 0h2v12h-2zm3 0h1v12h-1zm3 0h2v12h-2zm3 0h1v12h-1z"/></svg><br>Boleto</label>
+            </div>
+            <p class="rv-err" id="rvPayErr" role="alert"></p>
+            <button type="submit" class="btn-login-submit" id="rvConfirm" style="margin-top:18px;">Confirmar Reserva</button>
+            <button type="button" class="btn-seller" id="rvBack">Voltar</button>
+          </form>
+        </div>
+        <div id="rvDone" class="rv-done" hidden>
+          <div class="rv-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+          <h2 class="rv-done-title">Reserva Aprovada!</h2>
+          <p class="rv-lead" style="text-align:center">Sua reserva foi aprovada com sucesso. Em breve você receberá os detalhes no seu e-mail.</p>
+          <div class="rv-sum" id="rvDoneSum"></div>
+          <a class="btn-login-submit" href="index.html" style="display:block;text-align:center;text-decoration:none">Voltar para Home</a>
+          <a class="btn-seller" href="reservas.html" style="text-decoration:none">Minhas reservas</a>
+          <a class="btn-seller" id="rvMsg" href="mensagens.html" style="text-decoration:none">Falar com o locador</a>
+        </div>
         <div id="sellerView" hidden>
           <h2 class="checkout-title">Falar com o vendedor</h2>
           <p class="seller-sub">Dúvidas sobre o <b id="sellerCar"></b>? Envie sua mensagem e nossa equipe responde em breve.</p>
@@ -1018,11 +1079,14 @@ a { text-underline-offset:3px; }
     });
 
     form.addEventListener('submit', function (e) {
-      if (update() === null) {
-        e.preventDefault();
+      e.preventDefault();
+      var d = update();
+      if (d === null) {
         if (!inRet.value || inRet.value.length < 10) inRet.focus(); else inDev.focus();
         if (estimate.classList.contains('idle')) setEstimate('warn', 'Preencha as datas de retirada e devolução.');
+        return;
       }
+      if (window.rvNext) window.rvNext({ name: document.getElementById('modalCarName').textContent.trim(), price: pricePerDay, days: d, ret: inRet.value, dev: inDev.value });
     });
 
     function openModal(card) {
@@ -1039,6 +1103,7 @@ a { text-underline-offset:3px; }
       carBox.style.backgroundImage = hasPhoto ? 'url("' + img.src + '")' : '';
 
       inRet.value = ''; inDev.value = ''; update();
+      if (window.rvReset) window.rvReset();
       lastFocus = document.activeElement;
       modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -1068,7 +1133,7 @@ a { text-underline-offset:3px; }
       if (!modal.classList.contains('open')) return;
       if (e.key === 'Escape') { closeModal(); return; }
       if (e.key === 'Tab') {
-        var f = [].slice.call(modal.querySelectorAll('button, input:not([type=hidden]), textarea, a[href]')).filter(function (n) { return n.offsetParent !== null; });
+        var f = [].slice.call(modal.querySelectorAll('button, input:not([type=hidden]), select, textarea, a[href]')).filter(function (n) { return n.offsetParent !== null; });
         if (!f.length) return;
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -1323,6 +1388,164 @@ a { text-underline-offset:3px; }
   // link direto: veiculos.html?ficha=porsche-911
   var q = new URLSearchParams(location.search).get('ficha');
   if (q) window.addEventListener('load', function () { setTimeout(function () { open(cardById(q)); }, 350); });
+})();
+</script>
+<script>
+(function () {
+  var DB = (function () {
+    var K = { res: 'dominus_reservas', fleet: 'dominus_frota', cli: 'dominus_clientes', tk: 'dominus_tickets', usr: 'dominus_usuarios', plans: 'dominus_planos', maint: 'dominus_manut', faq: 'dominus_faq', audit: 'dominus_audit', msgs: 'dominus_msgs', consultas: 'dominus_consultas' };
+    function R(id, nome, email, car, carId, ret, dev, days, price, pay, st) { return { id: id, nome: nome, email: email, car: car, carId: carId, ret: ret, dev: dev, days: days, total: days * price, pay: pay, status: st }; }
+    var SEED = {
+      res: function () { return [
+        R('DOM-1010', 'Cliente Teste', 'cliente@dominusauto.com.br', 'Mercedes-Benz C-Class', 'mercedes-c', '20/09/2026', '22/09/2026', 2, 1800, 'pix', 'concluida'),
+        R('DOM-1009', 'Cliente Teste', 'cliente@dominusauto.com.br', 'BMW X7 VIP', 'bmw-x7', '15/12/2026', '17/12/2026', 2, 2900, 'cartao', 'confirmada'),
+        R('DOM-1008', 'Camila Rocha', 'camila.rocha@email.com', 'Ferrari Portofino', 'ferrari-portofino', '20/11/2026', '23/11/2026', 3, 4200, 'cartao', 'pendente'),
+        R('DOM-1007', 'Rafael Mendes', 'rafael.mendes@email.com', 'Lamborghini Huracán', 'lamborghini-huracan', '18/11/2026', '20/11/2026', 2, 5900, 'pix', 'confirmada'),
+        R('DOM-1006', 'Beatriz Lima', 'beatriz.lima@email.com', 'Mercedes-AMG E63', 'mercedes-e63', '10/11/2026', '14/11/2026', 4, 3500, 'cartao', 'em-andamento'),
+        R('DOM-1005', 'Lucas Pereira', 'lucas.pereira@email.com', 'BMW X7 VIP', 'bmw-x7', '05/11/2026', '08/11/2026', 3, 2900, 'pix', 'concluida'),
+        R('DOM-1004', 'Fernanda Alves', 'fernanda.alves@email.com', 'Porsche 911 Carrera', 'porsche-911', '01/11/2026', '03/11/2026', 2, 2500, 'boleto', 'concluida'),
+        R('DOM-1003', 'Thiago Barbosa', 'thiago.barbosa@email.com', 'Rolls-Royce Phantom', 'rolls-phantom', '25/10/2026', '28/10/2026', 3, 6800, 'cartao', 'cancelada'),
+        R('DOM-1002', 'Juliana Costa', 'juliana.costa@email.com', 'Mercedes-Benz C-Class', 'mercedes-c', '15/10/2026', '17/10/2026', 2, 1800, 'pix', 'concluida'),
+        R('DOM-1001', 'João Silva Oliveira', 'joao.silva@email.com', 'Audi RS6 Avant', 'audi-rs6', '02/10/2026', '05/10/2026', 3, 2200, 'cartao', 'concluida')
+      ]; },
+      fleet: function () { return [{"id": "mercedes-c", "name": "Mercedes-Benz C-Class", "cat": "Sedã executivo", "price": 1800, "status": "disponivel", "owner": "Ana Clara Cruz Alves"}, {"id": "porsche-911", "name": "Porsche 911 Carrera", "cat": "Esportivo icônico", "price": 2500, "status": "disponivel", "owner": "Matheo Medeiros Nunes"}, {"id": "bmw-x7", "name": "BMW X7 VIP", "cat": "Luxo de alto nível", "price": 2900, "status": "locado", "owner": "Natália Santos Barbosa"}, {"id": "ferrari-portofino", "name": "Ferrari Portofino", "cat": "Conversível italiano", "price": 4200, "status": "disponivel", "owner": "Matheo Medeiros Nunes"}, {"id": "mercedes-e63", "name": "Mercedes-AMG E63", "cat": "Sedã esportivo", "price": 3500, "status": "disponivel", "owner": "Yasmin Vidal Pereira"}, {"id": "lamborghini-huracan", "name": "Lamborghini Huracán", "cat": "Superesportivo", "price": 5900, "status": "locado", "owner": "Matheo Medeiros Nunes"}, {"id": "range-rover-velar", "name": "Range Rover Velar", "cat": "SUV sofisticado", "price": 2100, "status": "disponivel", "owner": "Ana Clara Cruz Alves"}, {"id": "audi-rs6", "name": "Audi RS6 Avant", "cat": "Perua esportiva", "price": 2200, "status": "manutencao", "owner": "Natália Santos Barbosa"}, {"id": "rolls-phantom", "name": "Rolls-Royce Phantom", "cat": "Limusine de luxo", "price": 6800, "status": "disponivel", "owner": "Yasmin Vidal Pereira"}]; },
+      cli: function () { return [
+        { id: 1, nome: 'João Silva Oliveira', email: 'joao.silva@email.com', tel: '(11) 98765-4321', plano: 'Gold', status: 'ativo', cnh: 'verificada', desde: '12/03/2026', renova: '05/12/2026', notas: [] },
+        { id: 2, nome: 'Camila Rocha', email: 'camila.rocha@email.com', tel: '(21) 99876-1122', plano: 'Black', status: 'ativo', cnh: 'verificada', desde: '20/04/2026', renova: '18/12/2026', notas: [] },
+        { id: 3, nome: 'Rafael Mendes', email: 'rafael.mendes@email.com', tel: '(31) 98811-2233', plano: 'Silver', status: 'ativo', cnh: 'verificada', desde: '02/06/2026', renova: '02/12/2026', notas: [] },
+        { id: 4, nome: 'Beatriz Lima', email: 'beatriz.lima@email.com', tel: '(41) 99722-3344', plano: '', status: 'ativo', cnh: 'pendente', desde: '15/08/2026', renova: '', notas: [] },
+        { id: 5, nome: 'Lucas Pereira', email: 'lucas.pereira@email.com', tel: '(11) 97633-4455', plano: 'Gold', status: 'ativo', cnh: 'verificada', desde: '03/09/2026', renova: '25/12/2026', notas: [] },
+        { id: 6, nome: 'Fernanda Alves', email: 'fernanda.alves@email.com', tel: '(61) 98544-5566', plano: 'Silver', status: 'inativo', cnh: 'verificada', desde: '28/05/2026', renova: '10/12/2026', notas: [] },
+        { id: 7, nome: 'Thiago Barbosa', email: 'thiago.barbosa@email.com', tel: '(71) 99455-6677', plano: '', status: 'ativo', cnh: 'pendente', desde: '09/10/2026', renova: '', notas: [] },
+        { id: 8, nome: 'Juliana Costa', email: 'juliana.costa@email.com', tel: '(85) 98366-7788', plano: 'Black', status: 'ativo', cnh: 'verificada', desde: '30/01/2026', renova: '14/12/2026', notas: [] },
+        { id: 9, nome: 'Cliente Teste', email: 'cliente@dominusauto.com.br', tel: '(11) 90000-0004', plano: 'Silver', status: 'ativo', cnh: 'verificada', desde: '01/11/2026', renova: '01/12/2026', notas: [] }
+      ]; },
+      tk: function () { return [
+        { id: 'T-307', nome: 'Cliente Teste', email: 'cliente@dominusauto.com.br', assunto: 'Dúvida sobre a entrega do veículo', prio: 'media', status: 'aberto', data: '10/11/2026', msgs: [{ de: 'cliente', texto: 'A entrega da reserva DOM-1009 pode ser feita no meu escritório?', data: '10/11/2026' }] },
+        { id: 'T-306', nome: 'Camila Rocha', email: 'camila.rocha@email.com', assunto: 'Entrega do veículo no hotel', prio: 'alta', status: 'aberto', data: '10/11/2026', msgs: [{ de: 'cliente', texto: 'Gostaria de receber o veículo no hotel onde estarei hospedada, às 9h do dia 20/11.', data: '10/11/2026' }] },
+        { id: 'T-305', nome: 'Rafael Mendes', email: 'rafael.mendes@email.com', assunto: 'Dúvida sobre o seguro', prio: 'media', status: 'aberto', data: '09/11/2026', msgs: [{ de: 'cliente', texto: 'Quais coberturas estão incluídas no Seguro Premium da minha reserva?', data: '09/11/2026' }] },
+        { id: 'T-304', nome: 'Beatriz Lima', email: 'beatriz.lima@email.com', assunto: 'Alteração de data da reserva', prio: 'media', status: 'atendimento', data: '08/11/2026', msgs: [{ de: 'cliente', texto: 'Preciso adiar a devolução em um dia. É possível?', data: '08/11/2026' }, { de: 'equipe', texto: 'Olá, Beatriz! Estamos verificando a disponibilidade do veículo e retornamos em breve.', data: '08/11/2026' }] },
+        { id: 'T-303', nome: 'Lucas Pereira', email: 'lucas.pereira@email.com', assunto: 'Problema no pagamento via Pix', prio: 'alta', status: 'resolvido', data: '05/11/2026', msgs: [{ de: 'cliente', texto: 'O Pix foi debitado, mas a reserva continuou pendente.', data: '05/11/2026' }, { de: 'equipe', texto: 'Pagamento localizado e reserva confirmada. Obrigado pelo aviso!', data: '05/11/2026' }] },
+        { id: 'T-302', nome: 'Juliana Costa', email: 'juliana.costa@email.com', assunto: 'Solicitação de motorista particular', prio: 'baixa', status: 'aberto', data: '04/11/2026', msgs: [{ de: 'cliente', texto: 'Gostaria de contratar um motorista particular para um evento no sábado.', data: '04/11/2026' }] },
+        { id: 'T-301', nome: 'João Silva Oliveira', email: 'joao.silva@email.com', assunto: 'Segunda via do comprovante', prio: 'baixa', status: 'resolvido', data: '02/11/2026', msgs: [{ de: 'cliente', texto: 'Preciso da segunda via do comprovante da última locação.', data: '02/11/2026' }, { de: 'equipe', texto: 'Enviamos o comprovante para o seu e-mail cadastrado.', data: '02/11/2026' }] }
+      ]; },
+      usr: function () { return [
+        { id: 1, nome: 'Administrador Dominus', email: 'admin@dominusauto.com.br', usuario: 'admin', senha: 'Admin@123', perfil: 'admin', status: 'ativo' },
+        { id: 2, nome: 'Gerente Dominus', email: 'gerente@dominusauto.com.br', usuario: 'gerente', senha: 'Gerente@123', perfil: 'gerente', status: 'ativo' },
+        { id: 8, nome: 'Funcionário Dominus', email: 'funcionario@dominusauto.com.br', usuario: 'funcionario', senha: 'Func@123', perfil: 'funcionario', status: 'ativo' },
+        { id: 9, nome: 'Cliente Teste', email: 'cliente@dominusauto.com.br', usuario: 'cliente', senha: 'Cliente@123', perfil: 'cliente', status: 'ativo' },
+        { id: 3, nome: 'João Silva Oliveira', email: 'joao.silva@email.com', senha: 'Cliente@123', perfil: 'cliente', status: 'ativo' },
+        { id: 4, nome: 'Camila Rocha', email: 'camila.rocha@email.com', senha: 'Cliente@123', perfil: 'cliente', status: 'ativo' },
+        { id: 5, nome: 'Rafael Mendes', email: 'rafael.mendes@email.com', senha: 'Cliente@123', perfil: 'cliente', status: 'ativo' },
+        { id: 6, nome: 'Fernanda Alves', email: 'fernanda.alves@email.com', senha: 'Cliente@123', perfil: 'cliente', status: 'bloqueado' },
+        { id: 7, nome: 'Juliana Costa', email: 'juliana.costa@email.com', senha: 'Cliente@123', perfil: 'cliente', status: 'ativo' }
+      ]; },
+      maint: function () { return [
+        { id: 1, carId: 'audi-rs6', tipo: 'Revisão completa', data: '09/11/2026', custo: 3800, obs: 'Troca de óleo, freios e pneus.', status: 'em-andamento' },
+        { id: 2, carId: 'porsche-911', tipo: 'Troca de pneus', data: '20/10/2026', custo: 6200, obs: '', status: 'concluida' },
+        { id: 3, carId: 'mercedes-c', tipo: 'Revisão preventiva', data: '03/12/2026', custo: 1500, obs: 'Agendada com a concessionária.', status: 'agendada' }
+      ]; },
+      faq: function () { return [
+        { id: 1, q: 'Quais documentos preciso para alugar?', a: 'CNH válida, CPF e um meio de pagamento em seu nome. Para superesportivos, nossa equipe pode solicitar documentação adicional.', vis: true },
+        { id: 2, q: 'Como funciona a entrega do veículo?', a: 'Fazemos a entrega onde você estiver, nas cidades atendidas. Informe o endereço na reserva e nosso time confirma o horário com você.', vis: true },
+        { id: 3, q: 'Quais formas de pagamento são aceitas?', a: 'Cartão, Pix e boleto, conforme as opções disponíveis na tela de pagamento.', vis: true },
+        { id: 4, q: 'Posso alterar ou cancelar minha reserva?', a: 'Sim. Fale com o nosso suporte para ajustar as datas ou cancelar. As condições podem variar de acordo com o seu plano.', vis: true },
+        { id: 5, q: 'O que está incluso no seguro?', a: 'Todas as locações contam com Seguro Premium. Consulte o concierge para ver coberturas e franquias.', vis: true }
+      ]; },
+      audit: function () { return [
+        { ts: '2026-11-10T09:12:00', ator: 'Gerente Dominus', role: 'gerente', area: 'Reservas', texto: 'Reserva DOM-1005 concluída' },
+        { ts: '2026-11-09T17:40:00', ator: 'Gerente Dominus', role: 'gerente', area: 'Suporte', texto: 'Solicitação T-303 marcada como resolvida' },
+        { ts: '2026-11-09T11:05:00', ator: 'Administrador Dominus', role: 'admin', area: 'Usuários', texto: 'Perfil de Rafael Mendes verificado' },
+        { ts: '2026-11-08T15:22:00', ator: 'Gerente Dominus', role: 'gerente', area: 'Frota', texto: 'Audi RS6 Avant enviado para manutenção' },
+        { ts: '2026-11-07T10:30:00', ator: 'Administrador Dominus', role: 'admin', area: 'Planos', texto: 'Plano Gold revisado' },
+        { ts: '2026-11-06T09:00:00', ator: 'Administrador Dominus', role: 'admin', area: 'Usuários', texto: 'Novo gerente cadastrado' }
+      ]; },
+      consultas: function () { return []; },
+      msgs: function () { return [
+        { id: 'm1', res: 'DOM-1008', de: 'cliente', nome: 'Camila Rocha', texto: 'Olá! Posso retirar o veículo às 9h do dia 20?', ts: '2026-11-10T14:20:00', lida: false },
+        { id: 'm2', res: 'DOM-1006', de: 'cliente', nome: 'Beatriz Lima', texto: 'Preciso adiar a devolução em um dia. É possível?', ts: '2026-11-08T10:05:00', lida: true },
+        { id: 'm3', res: 'DOM-1006', de: 'locador', nome: 'Equipe Dominus', texto: 'Olá, Beatriz! Estamos verificando a disponibilidade do veículo e retornamos em breve.', ts: '2026-11-08T10:40:00', lida: true },
+        { id: 'm4', res: 'DOM-1007', de: 'locador', nome: 'Equipe Dominus', texto: 'Reserva confirmada! Em breve enviaremos o contrato para assinatura.', ts: '2026-11-09T16:00:00', lida: true },
+        { id: 'm5', res: 'DOM-1009', de: 'cliente', nome: 'Cliente Teste', texto: 'Posso retirar o veículo na sexta pela manhã?', ts: '2026-11-10T18:05:00', lida: false },
+        { id: 'm6', res: 'DOM-1009', de: 'locador', nome: 'Equipe Dominus', texto: 'Reserva confirmada! Enviaremos o contrato por e-mail.', ts: '2026-11-10T18:30:00', lida: false }
+      ]; },
+      plans: function () { return [
+        { id: 'silver', nome: 'Silver', preco: '299', ativo: true, feats: ['Acesso à frota esportiva básica', 'Desconto de 5% em diárias', 'Suporte padrão em horário comercial'] },
+        { id: 'gold', nome: 'Gold', preco: '599', ativo: true, feats: ['Acesso a toda a frota esportiva', 'Desconto de 15% em diárias', 'Entrega do veículo sem custo adicional', 'Suporte VIP 24h'] },
+        { id: 'black', nome: 'Black', preco: '1.299', ativo: true, feats: ['Acesso total à frota de superesportivos', 'Desconto de 25% em diárias', 'Motorista particular sob demanda', 'Atendimento executivo exclusivo'] }
+      ]; }
+    };
+    function get(k) { try { var v = JSON.parse(localStorage.getItem(K[k]) || 'null'); if (v) return v; } catch (e) {} var s = SEED[k](); set(k, s); return s; }
+    function set(k, v) { try { localStorage.setItem(K[k], JSON.stringify(v)); } catch (e) {} }
+    function reset(k) { try { localStorage.removeItem(K[k]); } catch (e) {} }
+    return { get: get, set: set, reset: reset };
+  })();
+  var PAY = { cartao: 'Cartão', pix: 'Pix', boleto: 'Boleto' };
+  var IDS = { 'Mercedes-Benz C-Class': 'mercedes-c', 'Porsche 911 Carrera': 'porsche-911', 'BMW X7 VIP': 'bmw-x7', 'Ferrari Portofino': 'ferrari-portofino', 'Mercedes-AMG E63': 'mercedes-e63', 'Lamborghini Huracán': 'lamborghini-huracan', 'Range Rover Velar': 'range-rover-velar', 'Audi RS6 Avant': 'audi-rs6', 'Rolls-Royce Phantom': 'rolls-phantom' };
+  var form = document.getElementById('rvForm'), steps = [].slice.call(document.querySelectorAll('#rvSteps .rv-step'));
+  var f1 = document.getElementById('reservaForm'), pay = document.getElementById('rvPay'), done = document.getElementById('rvDone'), title = document.getElementById('modalTitle'), stepsEl = document.getElementById('rvSteps');
+  var cpf = document.getElementById('rvCpf'), uf = document.getElementById('rvUf'), city = document.getElementById('rvCity'), payErr = document.getElementById('rvPayErr');
+  var data = null, saving = false;
+  function brl(n) { return 'R$ ' + Number(n).toLocaleString('pt-BR'); }
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function logged() { try { return localStorage.getItem('dominus_auth') === '1'; } catch (e) { return false; } }
+  function user() { try { var u = JSON.parse(localStorage.getItem('dominus_user') || 'null') || {}; return { nome: u.name || 'João Silva Oliveira', email: u.email || 'joao.silva@email.com' }; } catch (e) { return { nome: 'João Silva Oliveira', email: 'joao.silva@email.com' }; } }
+  function rows(list) { return list.map(function (r) { return '<div' + (r[2] ? ' class="total"' : '') + '><span class="k">' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join(''); }
+  function setErr(id, m) { var e = document.querySelector('.rv-err[data-for="' + id + '"]'); if (e) e.textContent = m || ''; }
+
+  function go(n) {
+    form.setAttribute('data-step', n);
+    steps.forEach(function (el, i) { el.classList.toggle('active', i === n - 1); el.classList.toggle('done', i < n - 1); if (i === n - 1) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); });
+    f1.hidden = n !== 1; pay.hidden = n !== 2; done.hidden = n !== 3;
+    title.textContent = n === 2 ? 'Confirmação de Reserva' : 'Reservar Veículo';
+    form.scrollTop = 0; var bx = document.querySelector('#reservaModal .modal-box'); if (bx) bx.scrollTop = 0;
+  }
+  window.rvReset = function () {
+    data = null; saving = false; go(1); stepsEl.hidden = false; title.hidden = false;
+    cpf.value = ''; uf.value = ''; city.value = '';
+    [].forEach.call(document.querySelectorAll('#rvPayGrid .payment-card'), function (c) { c.classList.remove('selected'); c.querySelector('input').checked = false; });
+    ['rvCpf', 'rvUf', 'rvCity'].forEach(function (id) { setErr(id, ''); }); payErr.textContent = '';
+    document.getElementById('rvConfirm').disabled = false;
+  };
+  window.rvNext = function (d) {
+    data = d; go(2);
+    document.getElementById('rvSum').innerHTML = rows([['Veículo', d.name], ['Retirada', d.ret], ['Devolução', d.dev], ['Diárias', String(d.days)], ['Total', brl(d.days * d.price), true]]);
+    var ok = logged(); document.getElementById('rvLocked').hidden = ok; document.getElementById('rvPayForm').hidden = !ok;
+    if (ok && window.matchMedia('(hover: hover)').matches) setTimeout(function () { cpf.focus(); }, 60);
+  };
+  document.getElementById('rvBack').addEventListener('click', function () { go(1); if (window.matchMedia('(hover: hover)').matches) setTimeout(function () { document.getElementById('fRetirada').focus(); }, 60); });
+
+  // máscara/validação (mesmas regras da tela reserva-pagamento)
+  cpf.addEventListener('input', function () { cpf.value = cpf.value.replace(/\D/g, '').slice(0, 11); setErr('rvCpf', ''); });
+  uf.addEventListener('change', function () { setErr('rvUf', ''); });
+  city.addEventListener('input', function () { setErr('rvCity', ''); });
+  [].forEach.call(document.querySelectorAll('#rvPayGrid input'), function (r) { r.addEventListener('change', function () { payErr.textContent = ''; [].forEach.call(document.querySelectorAll('#rvPayGrid .payment-card'), function (c) { c.classList.toggle('selected', c.querySelector('input').checked); }); }); });
+
+  document.getElementById('rvPayForm').addEventListener('submit', function (e) {
+    e.preventDefault(); if (saving || !data) return;
+    var bad = null;
+    if (!/^\d{11}$/.test(cpf.value)) { setErr('rvCpf', 'Digite os 11 números do CPF.'); bad = bad || cpf; }
+    if (!uf.value) { setErr('rvUf', 'Selecione o estado.'); bad = bad || uf; }
+    if (city.value.trim().length < 2) { setErr('rvCity', 'Informe a cidade.'); bad = bad || city; }
+    var sel = document.querySelector('#rvPayGrid input:checked');
+    if (!sel) { payErr.textContent = 'Escolha uma forma de pagamento.'; bad = bad || document.querySelector('#rvPayGrid input'); }
+    if (bad) { bad.focus(); return; }
+    saving = true; document.getElementById('rvConfirm').disabled = true;
+    // cria a reserva (mesma lógica da tela reserva-aprovada)
+    var rs = DB.get('res'), u = user(), total = data.days * data.price;
+    var n = rs.reduce(function (a, x) { return Math.max(a, parseInt(String(x.id).replace(/\D/g, ''), 10) || 0); }, 1000) + 1;
+    var r = { id: 'DOM-' + n, nome: u.nome, email: u.email, car: data.name, carId: IDS[data.name] || data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), ret: data.ret, dev: data.dev, days: data.days, total: total, pay: sel.value, status: 'confirmada' };
+    rs.unshift(r); DB.set('res', rs);
+    var m = DB.get('msgs'); m.push({ id: 'm' + Date.now() + Math.floor(Math.random() * 1000), res: r.id, de: 'locador', nome: 'Dominus Auto', sys: true, texto: 'Reserva ' + r.id + ' confirmada! Se precisar de algo, é só enviar uma mensagem por aqui.', ts: new Date().toISOString(), lida: false }); DB.set('msgs', m);
+    document.getElementById('rvDoneSum').innerHTML = rows([['Código', r.id], ['Veículo', r.car], ['Retirada', r.ret], ['Devolução', r.dev], ['Pagamento', PAY[r.pay]], ['Total', brl(total), true]]);
+    document.getElementById('rvMsg').href = 'mensagens.html?r=' + encodeURIComponent(r.id);
+    go(3);
+  });
+
+  // esconde a barra de etapas enquanto o painel "falar com o vendedor" está aberto
+  function seller(on) { stepsEl.hidden = on; }
+  var so = document.getElementById('sellerOpen'); if (so) so.addEventListener('click', function () { seller(true); });
+  ['sellerBack', 'sellerBack2'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', function () { seller(false); }); });
 })();
 </script>
 </body>

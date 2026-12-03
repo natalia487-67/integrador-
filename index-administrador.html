@@ -295,6 +295,101 @@ html.js .reveal.in { opacity:1; transform:none; }
 .dlg .summary { margin:0; }
 @media (max-width:1000px) { .kpis { grid-template-columns:repeat(2,1fr); } .split { grid-template-columns:1fr; } .plans-edit-grid { grid-template-columns:1fr; } .svc-grid { grid-template-columns:repeat(2,1fr); } .conc-grid { grid-template-columns:1fr; } }
 @media (max-width:560px) { .kpis { grid-template-columns:1fr; } .svc-grid { grid-template-columns:1fr; } .conc-form { padding:24px 20px; } .dlg { padding:26px 20px 22px; } }
+
+/* ===== AJUSTES DE RESPONSIVIDADE (complemento: não altera o design nem o restante do código) ===== */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+img, svg, video, canvas { max-width:100%; }
+.dropdown-menu-floating { max-width:calc(100vw - 16px); }
+.dlg { max-height:92vh; max-height:92dvh; }
+.menu-grid { grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); }
+.quick-links { grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); }
+.tbl-wrap { -webkit-overflow-scrolling:touch; }
+.conc-grid > *, .split > *, .rd-grid > *, .checkout > *, .form-grid > *, .chat-wrap > * { min-width:0; }
+@media (max-width:1000px) { .conc-grid, .split, .rd-grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:900px) { .checkout { grid-template-columns:minmax(0,1fr); } }
+.conc-side li > div, .contact-list li > *, .settings-row .value { min-width:0; overflow-wrap:anywhere; }
+.summary b, .who b, .who > div { overflow-wrap:anywhere; }
+
+@media (max-width:900px) {
+  .admin-wrap, .page-hero, .section, .settings-container, .menu-grid { padding-left:16px; padding-right:16px; }
+  .kpis { grid-template-columns:repeat(2,1fr) !important; }
+  .toolbar .search { flex:1 1 100%; min-width:0; }
+  .row-actions { justify-content:flex-start; }
+  .detail { padding:22px 20px; }
+  .rd-card { padding:20px 18px; }
+  .profile-card { padding:22px 20px; }
+  .profile-card .btn { margin-left:0; }
+  .checkout { padding:0 16px; gap:18px; }
+  .stage-label strong { font-size:21px; }
+  .page-hero-in::after { width:170px; height:170px; }
+}
+@media (max-width:560px) {
+  .page-hero-in { padding:28px 20px; }
+  .page-hero h1 { font-size:24px; }
+  .page-hero p { font-size:14.5px; }
+  .hero-actions .btn { flex:1 1 auto; }
+  .section { margin:36px auto; }
+  .section-head h2 { font-size:24px; }
+  .kpis { grid-template-columns:1fr !important; gap:12px; }
+  .kpi { padding:16px 18px; }
+  .kpi strong { font-size:22px; }
+  .tbl th, .tbl td { padding:12px 14px; }
+  .toolbar .btn, .toolbar .sel { flex:1 1 auto; }
+  .settings-row { flex-wrap:wrap; padding:16px 18px; gap:12px; }
+  .settings-row .info, .settings-row .pref-text { flex:1 1 calc(100% - 70px); }
+  .edit-actions { flex-wrap:wrap; }
+  .edit-actions .btn { flex:1 1 auto; }
+  .history-card, .my-res { padding:18px; }
+  .history-card .left, .my-res .left { gap:14px; }
+  .car-name { font-size:17px; }
+  .profile-avatar { width:64px; height:64px; font-size:22px; }
+  .panel { padding:24px 18px; border-radius:22px; }
+  .panel-title { font-size:25px; }
+  .price-row strong { font-size:25px; }
+  .stage { min-height:280px; border-radius:22px; }
+  .stage-nav { width:38px; height:38px; margin-top:-19px; }
+  .stage-nav.prev { left:10px; } .stage-nav.next { right:10px; }
+  .stage-label { left:18px; right:18px; bottom:18px; }
+  .success-box { padding:34px 20px 26px; }
+  .success-box h1 { font-size:24px; }
+  .success-box .actions .btn, .dlg-actions .btn { flex:1 1 auto; }
+  .auth-card { padding:28px 18px 24px; border-radius:22px; }
+  .auth-title { font-size:24px; }
+  .otp { gap:6px; }
+  .otp input { height:54px; font-size:22px; border-radius:12px; }
+  .form-grid { grid-template-columns:1fr; }
+  .stepper .step { font-size:10.5px; }
+  .chat-head { padding:14px 16px; }
+  .chat-body { padding:14px 14px; }
+  .bub { max-width:90%; }
+  .cal { gap:4px; }
+}
+@media (max-width:380px) {
+  .site-header { gap:8px; padding:0 12px; }
+  .header-actions { gap:8px; }
+  .logo-text { font-size:14px; letter-spacing:1.5px; }
+  .logo-text small { letter-spacing:3.5px; }
+  .btn-login-nav { padding:7px 12px; font-size:13px; }
+  .admin-wrap, .page-hero, .section, .settings-container, .menu-grid { padding-left:12px; padding-right:12px; }
+  .page-hero h1 { font-size:22px; }
+}
+
+/* ----- painéis (index-*) ----- */
+.dash-grid { grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
+.cp-help { grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); }
+.cp-grid2 > *, .cp-item > *, .dash-grid > *, .cp-help > * { min-width:0; }
+.cp-item .car-name, .cp-act li > div, .cp-next .car { overflow-wrap:anywhere; }
+@media (max-width:900px) {
+  .cp-wrap, .cp-section-title, .dash-grid { padding-left:16px; padding-right:16px; }
+}
+@media (max-width:560px) {
+  .cp-card { padding:20px 18px; }
+  .cp-item { padding:18px; }
+  .cp-card h2 { flex-wrap:wrap; }
+  .cp-next .car { font-size:19px; }
+  .cp-kpis { gap:12px; }
+}
+@media (max-width:380px) { .cp-wrap, .cp-section-title, .dash-grid { padding-left:12px; padding-right:12px; } }
 </style>
 </head>
 <body data-role-theme>
