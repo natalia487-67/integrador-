@@ -717,7 +717,13 @@ html:not([data-role="admin"]) .admin-only { display:none !important; }
   .logo-text { display:none; }
   .header-actions { gap:4px; }
   .btn-login-nav { padding:8px 10px; font-size:12px; }
-}/* ===== end Dominus responsive fixes ===== */
+}
+/* Resumo: valores longos (nome/e-mail) nao vazam do cartao */
+@media (max-width:520px) {
+  .summary > div { flex-wrap:wrap; gap:6px 10px; }
+  .summary > div > b { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+}
+/* ===== end Dominus responsive fixes ===== */
 
 </style>
 </head>
@@ -1087,6 +1093,7 @@ function me() { var u = window.dominusUser() || {}; return { nome: u.name || 'Jo
 
   var staff = window.dominusRole() !== 'cliente', mine = staff ? 'locador' : 'cliente', u = me(), sel = qp('r'), narrow = window.matchMedia('(max-width:1000px)');
   var QUICK = ['Reserva confirmada! Qualquer dúvida, é só chamar.', 'Precisamos dos seus documentos (CNH e CPF) para liberar a retirada.', 'O veículo estará pronto no horário combinado.'];
+  var usedQuick = {};
   document.getElementById('mT').innerHTML = staff ? 'Mensagens com <em>clientes</em>' : 'Falar com o <em>locador</em>';
   document.getElementById('mL').textContent = staff ? 'Responda as mensagens dos clientes sobre as reservas.' : 'Converse diretamente com a equipe responsável pela sua reserva.';
   function convs() {
@@ -1126,7 +1133,14 @@ function me() { var u = window.dominusUser() || {}; return { nome: u.name || 'Jo
     if (!narrow.matches || sel) cw.classList.toggle('open', narrow.matches);
   }
   function render() { renderChat(); renderList(); }
-  document.getElementById('quick').innerHTML = QUICK.map(function (q) { return '<button type="button">' + esc(q) + '</button>'; }).join('');
+  function renderQuick() {
+    var box = document.getElementById('quick');
+    if (!box) return;
+    var qs = QUICK.filter(function (q) { return !usedQuick[q]; });
+    box.innerHTML = qs.map(function (q) { return '<button type="button">' + esc(q) + '</button>'; }).join('');
+    box.style.display = qs.length ? '' : 'none';
+  }
+  renderQuick();
   document.getElementById('quick').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { var t = document.getElementById('ta'); t.value = b.textContent; t.focus(); } });
   document.getElementById('convs').addEventListener('click', function (e) { var b = e.target.closest('.conv'); if (!b) return; sel = b.getAttribute('data-r'); try { history.replaceState(null, '', 'mensagens.html?r=' + encodeURIComponent(sel)); } catch (x) {} render(); });
   document.getElementById('chatBack').addEventListener('click', function () { sel = null; document.getElementById('cw').classList.remove('open'); render(); });
@@ -1134,7 +1148,10 @@ function me() { var u = window.dominusUser() || {}; return { nome: u.name || 'Jo
     var t = document.getElementById('ta'), txt = t.value.trim(); if (!txt || !sel) return;
     var ms = DB.get('msgs'), uu = window.dominusUser() || {};
     ms.push({ id: 'm' + Date.now(), res: sel, de: mine, nome: staff ? (uu.name || 'Equipe Dominus') : u.nome, texto: txt, ts: new Date().toISOString(), lida: false });
-    DB.set('msgs', ms); t.value = ''; t.style.height = '46px'; render();
+    DB.set('msgs', ms); t.value = ''; t.style.height = '46px';
+    usedQuick[txt] = true;
+    renderQuick();
+    render();
   }
   document.getElementById('send').addEventListener('click', send);
   document.getElementById('ta').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });

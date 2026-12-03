@@ -1233,4 +1233,10 @@ html:not([data-role="admin"]) .admin-only { display:none !important; }
   .logo-text { display:none; }
   .header-actions { gap:4px; }
   .btn-login-nav { padding:8px 10px; font-size:12px; }
-}/* ===== end Dominus responsive fixes ===== */
+}
+/* Resumo: valores longos (nome/e-mail) nao vazam do cartao */
+@media (max-width:520px) {
+  .summary > div { flex-wrap:wrap; gap:6px 10px; }
+  .summary > div > b { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+}
+/* ===== end Dominus responsive fixes ===== */

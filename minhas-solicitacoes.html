@@ -687,7 +687,13 @@ html:not([data-role="admin"]) .admin-only { display:none !important; }
   .logo-text { display:none; }
   .header-actions { gap:4px; }
   .btn-login-nav { padding:8px 10px; font-size:12px; }
-}/* ===== end Dominus responsive fixes ===== */
+}
+/* Resumo: valores longos (nome/e-mail) nao vazam do cartao */
+@media (max-width:520px) {
+  .summary > div { flex-wrap:wrap; gap:6px 10px; }
+  .summary > div > b { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+}
+/* ===== end Dominus responsive fixes ===== */
 
 </style>
 </head>
@@ -1059,6 +1065,7 @@ function me() { var u = window.dominusUser() || {}; return { nome: u.name || 'Jo
   var PR = { alta: ['Prioridade alta', 'chip-bad'], media: ['Prioridade média', 'chip-gold'], baixa: ['Prioridade baixa', 'chip-gray'] };
   var PRW = { alta: 3, media: 2, baixa: 1 };
   var QUICK = ['Obrigado!', 'Pode me atualizar sobre o andamento?', 'Preciso de uma resposta com urgência.', 'Consegue ajustar a data?'];
+  var usedQuick = {};
   function mine() { return DB.get('tk').filter(function (t) { return t.email.toLowerCase() === u.email.toLowerCase(); }); }
   function num(t) { return parseInt(String(t.id).replace(/\D/g, ''), 10) || 0; }
   function counts(ts) { return { all: ts.length, aberto: ts.filter(function (t) { return t.status === 'aberto'; }).length, atendimento: ts.filter(function (t) { return t.status === 'atendimento'; }).length, resolvido: ts.filter(function (t) { return t.status === 'resolvido'; }).length }; }
@@ -1099,11 +1106,12 @@ function me() { var u = window.dominusUser() || {}; return { nome: u.name || 'Jo
     }).join('');
     var t = ts.filter(function (x) { return x.id === sel; })[0];
     var done = t.status === 'resolvido';
+    var qs = QUICK.filter(function (q) { return !usedQuick[q]; });
     document.getElementById('detail').innerHTML = '<div class="head-row"><div><h2>' + esc(t.assunto) + '</h2><span style="color:var(--muted);font-size:13.5px">Protocolo ' + esc(t.id) + ' - aberto em ' + esc(t.data) + '</span></div><div class="cp-meta">' + chipOf(TS, t.status) + chipOf(PR, t.prio || 'media') + '</div></div>' +
       steps(t) +
       '<div class="thread">' + t.msgs.map(function (m) { var eq = m.de === 'equipe'; return '<div class="msg' + (eq ? ' team' : '') + '"><small>' + (eq ? 'Equipe Dominus' : 'Você') + ' - ' + esc(m.data) + '</small>' + esc(m.texto) + '</div>'; }).join('') + '</div>' +
       (done ? '<div class="note" style="background:#e6f4ea;border-color:#bfe0c8">Esta solicitação foi marcada como resolvida. Enviar uma nova mensagem a reabre.</div>' : '') +
-      '<div class="quick" style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">' + QUICK.map(function (q) { return '<button type="button" class="tab" data-q="' + esc(q) + '" style="padding:6px 12px;font-size:12px">' + esc(q) + '</button>'; }).join('') + '</div>' +
+      (qs.length ? '<div class="quick" style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">' + qs.map(function (q) { return '<button type="button" class="tab" data-q="' + esc(q) + '" style="padding:6px 12px;font-size:12px">' + esc(q) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="field"><label class="field-label" for="rp">Enviar nova mensagem</label><textarea id="rp" class="input-rounded" maxlength="600" placeholder="Escreva sua mensagem (Ctrl+Enter para enviar)"></textarea><p class="field-error" role="alert"></p></div>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-dark btn-sm" id="rpBtn">Enviar mensagem</button>' +
       (done ? '<button type="button" class="btn btn-outline btn-sm" id="reopen">Reabrir solicitação</button>' : '<button type="button" class="btn btn-outline btn-sm" id="resolve">Marcar como resolvida</button>') +
@@ -1122,6 +1130,7 @@ function me() { var u = window.dominusUser() || {}; return { nome: u.name || 'Jo
     var r = document.getElementById('rp'), f = r.closest('.field');
     if (r.value.trim().length < 3) { f.classList.add('invalid'); f.querySelector('.field-error').textContent = 'Escreva a mensagem.'; r.focus(); return; }
     var txt = r.value.trim();
+    usedQuick[txt] = true;
     update(function (t) { t.msgs.push({ de: 'cliente', texto: txt, data: todayBR() }); if (t.status === 'resolvido') t.status = 'aberto'; });
     window.dominusToast('Mensagem enviada');
   }
