@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-auth="out">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Dominus Auto - Suporte</title>
   <meta name="description" content="Central de ajuda, atendimento 24h e contato com a Dominus Auto.">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjYjY5ZjU0Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIyOCIgcj0iMjAiIGZpbGw9IiNmMGViZDgiLz48Y2lyY2xlIGN4PSIyOCIgY3k9IjcyIiByPSIyMCIgZmlsbD0iIzQxOTZhNCIvPjxyZWN0IHg9IjUyIiB5PSI1MiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI2M5YjA2NyIvPjwvc3ZnPg==">
@@ -224,6 +224,170 @@ html.js .reveal.in { opacity:1; transform:none; }
 .contact-card h2 { font-size:24px; font-weight:800; color:var(--teal-dark); }
 .contact-card > p { color:var(--muted); margin:6px 0 22px; }
 @media (max-width:900px) { .support-cards-grid { grid-template-columns:1fr; } .contact-card { padding:26px 20px; } }
+/* ===== Dominus responsive fixes (additive) ===== */
+:root { --card-line:#e9e3d2; --gold-soft:#f4efe0; --shadow-md:0 14px 34px rgba(6,46,56,.12); --teal-mid:#0b4455; }
+html { scroll-padding-top:calc(70px + env(safe-area-inset-top)); }
+body { min-width:0; display:flex; flex-direction:column; min-height:100vh; }
+img, svg, video, canvas, iframe { max-width:100%; }
+h1, h2, h3, h4, p, li, td, th, span, strong, label { overflow-wrap:break-word; }
+.skip-link { position:absolute; left:-999px; top:8px; z-index:2000; background:#fff; color:var(--teal-dark); padding:8px 14px; border-radius:10px; font-weight:700; }
+.skip-link:focus { left:12px; }
+.site-main { flex:1; width:100%; }
+.site-header, header.site-header { padding-top:env(safe-area-inset-top); height:calc(70px + env(safe-area-inset-top)); position:sticky; top:0; z-index:100; }
+
+.tbl-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.tbl-wrap > * { min-width:0; }
+.hero-left, .hero-right, .login-form-area, .login-bg-area, .brand-panel, .checkout-car-preview, .checkout-form-area,
+.plans-grid > *, .support-cards-grid > *, .steps-grid > *, .features-grid > *, .about-content, .team-content,
+.kpis > *, .cp-kpis > *, .dash-grid > *, .vehicles-grid > *, .split > *, .rd-grid > *, .conc-grid > *, .chat-wrap > * { min-width:0; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+a, button, input, select, textarea, summary { touch-action:manipulation; }
+
+@media (max-width:900px) {
+  .hero-container, .login-screen, .checkout-container, .about-section { flex-direction:column; }
+  .checkout { grid-template-columns:minmax(0,1fr) !important; }
+  .hero-left, .hero-right, .login-form-area, .login-bg-area, .checkout-car-preview, .checkout-form-area, .brand-panel { width:100%; max-width:100%; }
+  .hero-left { padding:36px 22px; }
+  .hero-right, .login-bg-area, .checkout-car-preview, .checkout .stage { min-height:260px; }
+  .site-nav { max-height:calc(100dvh - 80px); overflow-y:auto; }
+  .search-inputs-group { grid-template-columns:1fr 1fr; }
+  .search-inputs-group > div:first-child { grid-column:1 / -1; }
+}
+
+@media (max-width:700px) {
+  .tbl { min-width:0 !important; display:block; }
+  .tbl thead { display:none; }
+  .tbl tbody { display:block; padding:8px 10px 2px; }
+  .tbl tr { display:block; background:#fff; border:1px solid var(--card-line); border-radius:16px; padding:4px 14px; margin:0 0 12px; box-shadow:0 4px 14px rgba(6,46,56,.06); }
+  .tbl tbody tr:hover td { background:transparent; }
+  .tbl td { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:10px 0; border-bottom:1px dashed #eee6d0; text-align:right; min-width:0; }
+  .tbl tr td:last-child { border-bottom:none; }
+  .tbl td::before { content:attr(data-label); flex-shrink:0; max-width:42%; font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#8a8575; text-align:left; }
+  .tbl td[data-label=""]::before, .tbl td:not([data-label])::before { display:none; }
+  .tbl td[data-label=""], .tbl td:not([data-label]) { justify-content:flex-end; }
+  .tbl .empty-row { border:none; box-shadow:none; background:transparent; }
+  .tbl .empty-row td { display:block; text-align:center; border:none; }
+  .tbl .empty-row td::before { display:none; }
+  .tbl td .who { text-align:left; }
+  .tbl td.num { text-align:right; }
+  .tbl td .row-actions { justify-content:flex-end; }
+  .tbl[style] { min-width:0 !important; }
+  .perm { display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; min-width:0; }
+  .pm-hist { display:block; min-width:0; }
+  .pm-hist thead { display:none; }
+  .pm-hist tbody, .pm-hist tr, .pm-hist td { display:block; width:100%; }
+  .pm-hist tr { background:#fff; border:1px solid var(--card-line); border-radius:14px; padding:4px 12px; margin-bottom:10px; }
+  .pm-hist td { display:flex; justify-content:space-between; gap:12px; text-align:right; border-bottom:1px dashed #eee6d0; }
+  .pm-hist td:last-child { border-bottom:none; }
+  .pm-hist td::before { content:attr(data-label); flex-shrink:0; max-width:44%; font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#8a8575; text-align:left; }
+  .form-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .search-inputs-group { grid-template-columns:1fr 1fr; }
+}
+
+@media (max-width:560px) {
+  html { scroll-padding-top:calc(62px + env(safe-area-inset-top)); }
+  .site-header, header.site-header { height:calc(62px + env(safe-area-inset-top)); padding-left:max(12px, env(safe-area-inset-left)); padding-right:max(12px, env(safe-area-inset-right)); gap:8px; }
+  .site-nav { top:calc(62px + env(safe-area-inset-top)); max-height:calc(100dvh - 62px - env(safe-area-inset-top)); overflow-y:auto; }
+  .dropdown-menu-floating { position:fixed; right:0; top:calc(62px + env(safe-area-inset-top)); width:min(270px, calc(100vw - 8px)); max-height:calc(100dvh - 70px); overflow-y:auto; border-radius:18px 0 0 18px; }
+  .page-hero, .admin-wrap, .cp-wrap, .section, .hero-carousel { padding-left:14px; padding-right:14px; }
+  .page-hero-in { padding:26px 18px; border-radius:20px; }
+  .page-hero h1 { font-size:26px; }
+  .page-hero p { font-size:14.5px; }
+  .section-head h2, .auth-title, .checkout-title { font-size:24px; }
+  .auth-card, .card, .detail, .panel, .conc-form, .conc-side, .contact-card { padding:24px 18px; }
+  .kpis, .cp-kpis, .vehicles-grid, .footer-grid, .plans-grid, .support-cards-grid, .steps-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .search-inputs-group { grid-template-columns:minmax(0,1fr) !important; }
+  .modal-backdrop, .modal-overlay, .dlg-backdrop { padding:12px; }
+  .modal-box, .dlg { max-height:calc(100dvh - 24px); overflow-y:auto; border-radius:18px; }
+  .modal-box { flex-direction:column; }
+  .modal-car { flex:none; width:auto; min-height:180px; margin:12px 12px 0; border-radius:16px; }
+  .modal-form { flex:none; width:100%; padding:24px 20px; }
+  .toast { bottom:calc(20px + env(safe-area-inset-bottom)); max-width:calc(100vw - 32px); text-align:center; }
+  .row-actions, .hero-actions, .hc-actions, .dlg-actions, .locked .actions, .actions, .acts { flex-wrap:wrap; }
+  .settings-row { flex-wrap:wrap; }
+  .settings-row input.input-rounded, .settings-row select.input-rounded { width:100%; min-width:0; }
+  .footer-bottom { padding-bottom:calc(18px + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom:calc(0px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width:380px) {
+  html { scroll-padding-top:calc(58px + env(safe-area-inset-top)); }
+  .site-header, header.site-header { height:calc(58px + env(safe-area-inset-top)); }
+  .logo-text small { display:none; }
+  .page-hero h1 { font-size:22px; }
+  .btn { padding:12px 18px; }
+}
+
+@media (pointer:coarse) {
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select, textarea, .input-rounded { font-size:16px; }
+  .btn, .btn-sm, .quick button, .btn-login-nav, .btn-search-submit, .tab, .sel, .cp-sel, .dropdown-item, .nav-toggle, .pw-toggle,
+  .dlg-x, .modal-close, .back-link, .link-back, .link-forgot, .link-btn, .btn-details, summary { min-height:44px; }
+  .btn-search-submit, .nav-toggle, .pw-toggle, .dlg-x, .modal-close, .hc-arrow, .stage-nav { min-width:44px; }
+  .site-nav a { padding-top:15px; padding-bottom:15px; }
+}
+
+@media (hover:none) {
+  .user-menu-wrapper:hover .dropdown-menu-floating { display:none; }
+  .user-menu-wrapper:focus-within .dropdown-menu-floating,
+  .user-menu-wrapper.open .dropdown-menu-floating { display:block; }
+}
+
+@media (max-width:1000px) {
+  .chat-wrap .chat { height:calc(100dvh - 150px - env(safe-area-inset-bottom)); min-height:0; }
+  .chat-foot, .chat-head { padding-bottom:max(12px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-height:480px) and (orientation:landscape) {
+  html { scroll-padding-top:calc(54px + env(safe-area-inset-top)); }
+  .site-header, header.site-header { height:calc(54px + env(safe-area-inset-top)); }
+  .site-nav { max-height:calc(100dvh - 54px - env(safe-area-inset-top)); }
+  .dlg, .modal-box { max-height:calc(100dvh - 12px); }
+}
+
+html[data-role="funcionario"] .no-staff,
+html[data-role="gerente"] .no-staff,
+html[data-role="admin"] .no-staff,
+html[data-role="gerente"] .no-manager,
+html[data-role="admin"] .no-manager,
+html[data-role="admin"] .no-admin,
+html[data-auth="out"] .no-staff,
+html[data-auth="out"] .no-manager,
+html[data-auth="out"] .no-admin { display:none !important; }
+html:not([data-role="funcionario"]):not([data-role="gerente"]):not([data-role="admin"]) .staff-only,
+html:not([data-role="gerente"]):not([data-role="admin"]) .manager-only,
+html:not([data-role="admin"]) .admin-only { display:none !important; }
+
+@media (prefers-reduced-motion:reduce) {
+  * { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  html.js .reveal { opacity:1 !important; transform:none !important; }
+}
+/* Cards de tabela: linhas com identidade, selects e acoes nao podem ser cortadas */
+@media (max-width:700px) {
+  .tbl td { overflow-wrap:anywhere; }
+  .tbl td > * { min-width:0; }
+  .tbl td:has(> .who),
+  .tbl td:has(> select),
+  .tbl td:has(> .row-actions) { display:block; }
+  .tbl td:has(> .who)::before,
+  .tbl td:has(> select)::before,
+  .tbl td:has(> .row-actions)::before { display:block; max-width:none; margin:0 0 6px; }
+  .tbl td .who { width:100%; }
+  .tbl td .who > div { flex:1 1 auto; min-width:0; }
+  .tbl td .who .sub { overflow-wrap:anywhere; }
+  .tbl td > select,
+  .tbl td > input { width:100%; max-width:100%; }
+  .tbl td .row-actions { width:100%; justify-content:flex-start; }
+  .tbl td .row-actions .btn { flex:1 1 auto; }
+  .pm-hist td:has(> select) { display:block; }
+} 
+/* header ultra-compacto */
+@media (max-width:300px) {
+  .site-header, header.site-header { padding-left:10px; padding-right:10px; gap:6px; }
+  .logo-text { display:none; }
+  .header-actions { gap:4px; }
+  .btn-login-nav { padding:8px 10px; font-size:12px; }
+}/* ===== end Dominus responsive fixes ===== */
+
 </style>
 </head>
 <body>
